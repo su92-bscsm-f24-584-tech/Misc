@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Prompt Builder</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0b0f14, #1a1f29, #0e1218);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Segoe UI", sans-serif;
+      color: #fff;
+    }
+
+    .glass-box {
+      width: 450px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+
+    textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      resize: none;
+      outline: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    textarea:focus {
+      border-color: #00c8ff;
+      box-shadow: 0 0 8px #00c8ff80;
+    }
+
+    button {
+      width: 100%;
+      background: #00c8ff;
+      border: none;
+      padding: 12px;
+      margin-top: 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: #0b0f14;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00e1ff;
+      box-shadow: 0 0 10px #00e1ff90;
+    }
+
+    .output-box {
+      background: rgba(255,255,255,0.1);
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 18px;
+      min-height: 70px;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      backdrop-filter: blur(6px);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<div class="glass-box">
+  <h2>✨ AI Prompt Builder</h2>
+
+  <textarea id="inputText" rows="4" placeholder="Describe your image..."></textarea>
+  <button onclick="generate()">Generate</button>
+
+  <div id="output" class="output-box"></div>
+  <button class="copy-btn" onclick="copyText()">Copy Prompt</button>
+</div>
+
+<script>
+async function generate() {
+  const text = document.getElementById("inputText").value;
+
+  const response = await fetch("/generate-prompt", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text })
+  });
+
+  const data = await response.json();
+  document.getElementById("output").innerText = data.prompt;
+}
+
+function copyText() {
+  const text = document.getElementById("output").innerText;
+  navigator.clipboard.writeText(text);
+}
+</script>
+
+</body>
+</html>
